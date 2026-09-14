@@ -19,6 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.tab-content');
 
+  // Gmail Scanner UI
+  const gmailTabBtn = document.getElementById('gmailTabBtn');
+  const gmailStatsText = document.getElementById('gmailStatsText');
+  const gmailEmailsPopupList = document.getElementById('gmailEmailsPopupList');
+
   // Custom Scanner
   const customUrlInput = document.getElementById('customUrlInput');
   const runScanBtn = document.getElementById('runScanBtn');
@@ -44,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeSettingsBtn = document.getElementById('closeSettingsBtn');
   const thresholdSlider = document.getElementById('thresholdSlider');
   const thresholdValueText = document.getElementById('thresholdValueText');
+  const backendUrlInput = document.getElementById('backendUrlInput');
   const bannerToggle = document.getElementById('bannerToggle');
 
   let currentAnalysis = null;
@@ -68,7 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {
         activeTabHostname = "";
       }
+
       await renderAnalysis(response);
+
+      // If active tab is Gmail, load Gmail analysis
+      if (activeTabHostname.includes('mail.google.com')) {
+        loadGmailScanUI(targetTabId);
+      }
     });
   }
 
@@ -84,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     riskMeterFill.style.width = '0%';
     riskMeterFill.style.backgroundColor = '#3B82F6';
     if (blockToggleBtn) blockToggleBtn.classList.add('hidden');
-    reasonsList.innerHTML = '<div class="reason-item neutral"><span>• Running AI Security ONNX Model...</span></div>';
+    reasonsList.innerHTML = '<div class="reason-item neutral"><span>• Running AI Security Model inference...</span></div>';
   }
 
   function setStatusError(msg) {
@@ -216,11 +228,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (tabId === 'blockedTab') {
         loadBlockedUI();
+      } else if (tabId === 'gmailTab') {
+        loadGmailScanUI();
       }
     });
   });
 
-  // 3. Re-analyze Button
+  // 3. Gmail Scan Tab Manager
+  function loadGmailScanUI(tabId) {
+    extAPI.runtime.sendMessage({ action: 'GET_GMAIL_ANALYSIS', tabId: tabId }, (response) => {
+      if (!response || !response.emails || response.emails.length === 0) {
+        gmailStatsText.textContent = 'No Gmail emails cached yet. Open Gmail tab to auto-scan.';
+        gmailEmailsPopupList.innerHTML = '<div class="empty-list-msg">Open Gmail (mail.google.com) to view email and link security analysis.</div>';
+        return;
+      }
+
+      const total = response.totalScanned || response.emails.length;
+      const phishing = response.phishingCount || response.emails.filter(e => e.is_phishing).length;
+      const safe = response.safeCount || (total - phishing);
+
+      gmailStatsText.innerHTML = `<strong>${total} Mails Visible</strong> &bull; <span style="color:#10B981">✓ ${safe} Safe</span> &bull; <span style="color:#EF4444">❌ ${phishing} Phishing</span>`;
+
+      let html = '';
+      response.emails.forEach(email => {
+        const isPhishing = email.is_phishing;
+        const icon = isPhishing ? '❌' : '✓';
+        const badgeColor = isPhishing ? '#EF4444' : '#10B981';
+
+        let linksSubHtml = '';
+        if (email.links && email.links.length > 0) {
+          linksSubHtml = `<div class="popup-links-subbox">
+            <span class="popup-links-title">🔗 Embedded Links (${email.links.length}):</span>`;
+          email.links.forEach(l => {
+            const lIcon = l.is_phishing ? '❌' : '✓';
+            const lColor = l.is_phishing ? '#EF4444' : '#10B981';
+            linksSubHtml += `
+              <div class="popup-link-row">
+                <span style="color:${lColor};font-weight:bold">${lIcon}</span>
+                <span class="popup-link-url" title="${l.url}">${l.url}</span>
+              </div>
+            `;
+          });
+          linksSubHtml += `</div>`;
+        }
+
+        html += `
+          <div class="popup-gmail-item" style="border-left: 3px solid ${badgeColor}">
+            <div class="popup-gmail-top">
+              <span class="popup-gmail-status" style="color:${badgeColor}"><strong>${icon} ${isPhishing ? 'PHISHING' : 'SAFE'}</strong></span>
+              <span class="popup-gmail-score">${email.score}% Risk</span>
+            </div>
+            <div class="popup-gmail-subject">
+              <strong>Subject:</strong> ${escapeHtml(email.subject)}
+            </div>
+            <div class="popup-gmail-sender">From: ${escapeHtml(email.sender)}</div>
+            ${linksSubHtml}
+          </div>
+        `;
+      });
+
+      gmailEmailsPopupList.innerHTML = html;
+    });
+  }
+
+  // 4. Re-analyze Button
   rescanBtn.addEventListener('click', () => {
     setStatusLoading();
     extAPI.runtime.sendMessage({ action: 'RE_ANALYZE_TAB' }, (response) => {
@@ -231,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Block / Unblock Toggle Button in Active Tab
+  // 5. Block / Unblock Toggle Button in Active Tab
   if (blockToggleBtn) {
     blockToggleBtn.addEventListener('click', async () => {
       if (!activeTabHostname) return;
@@ -262,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Whitelist Domain Toggle Button
+  // 6. Whitelist Domain Toggle Button
   whitelistToggleBtn.addEventListener('click', async () => {
     if (!activeTabUrl) return;
     try {
@@ -286,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 6. Manual URL Scanner
+  // 7. Manual URL Scanner
   runScanBtn.addEventListener('click', () => {
     const inputUrl = customUrlInput.value.trim();
     if (!inputUrl) return;
@@ -323,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Whitelist Manager
+  // 8. Whitelist Manager
   async function loadWhitelistUI(list) {
     const { settings } = await extAPI.storage.local.get(['settings']);
     const domains = list || (settings ? settings.whitelist : []) || [];
@@ -373,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 8. Blocked Sites Manager
+  // 9. Blocked Sites Manager
   async function loadBlockedUI() {
     const { blockedDomains = [] } = await extAPI.storage.local.get(['blockedDomains']);
     blockedItems.innerHTML = '';
@@ -423,12 +494,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 9. Settings Modal
+  // 10. Settings Modal
   settingsBtn.addEventListener('click', async () => {
     const { settings } = await extAPI.storage.local.get(['settings']);
     if (settings) {
       thresholdSlider.value = Math.round((settings.threshold || 0.50) * 100);
       thresholdValueText.textContent = `${thresholdSlider.value}%`;
+      backendUrlInput.value = settings.backendUrl || 'http://localhost:8000';
       bannerToggle.checked = settings.enableBanner !== false;
     }
     settingsModal.classList.remove('hidden');
@@ -451,6 +523,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  backendUrlInput.addEventListener('change', async () => {
+    const { settings } = await extAPI.storage.local.get(['settings']);
+    if (settings) {
+      settings.backendUrl = backendUrlInput.value.trim() || 'http://localhost:8000';
+      await extAPI.storage.local.set({ settings });
+    }
+  });
+
   bannerToggle.addEventListener('change', async () => {
     const { settings } = await extAPI.storage.local.get(['settings']);
     if (settings) {
@@ -458,6 +538,11 @@ document.addEventListener('DOMContentLoaded', () => {
       await extAPI.storage.local.set({ settings });
     }
   });
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
 
   // Initial loads
   loadActiveTabAnalysis();

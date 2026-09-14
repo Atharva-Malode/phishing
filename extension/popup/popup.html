@@ -28,7 +28,7 @@
         </div>
         <div class="brand-text">
           <h1>AI Phishing Shield</h1>
-          <span class="model-badge">AI Phishing Detection & Protection</span>
+          <span class="model-badge">Phishing & Gmail Threat Engine</span>
         </div>
       </div>
       <button id="settingsBtn" class="icon-btn" title="Extension Settings">
@@ -42,9 +42,10 @@
     <!-- Navigation Tabs -->
     <nav class="nav-tabs">
       <button class="tab-btn active" data-tab="activeTab">Current Site</button>
+      <button class="tab-btn" data-tab="gmailTab" id="gmailTabBtn">Gmail Scan</button>
       <button class="tab-btn" data-tab="scannerTab">URL Scanner</button>
       <button class="tab-btn" data-tab="whitelistTab">Whitelist</button>
-      <button class="tab-btn" data-tab="blockedTab">Blocked Sites</button>
+      <button class="tab-btn" data-tab="blockedTab">Blocked</button>
     </nav>
 
     <!-- TAB 1: Current Active Site Analysis -->
@@ -126,7 +127,25 @@
       </div>
     </section>
 
-    <!-- TAB 2: Manual URL Scanner -->
+    <!-- TAB 2: Gmail Threat Scanner -->
+    <section id="gmailTab" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span>📬 Gmail Inbox AI Shield</span>
+        </div>
+        <p class="card-subtitle">Scans visible Gmail emails and embedded links using <code>phishing_model.pkl</code> and text classifiers.</p>
+
+        <div id="gmailStatsSummary" class="gmail-stats-bar">
+          <span id="gmailStatsText">No Gmail scan cached yet.</span>
+        </div>
+
+        <div id="gmailEmailsPopupList" class="gmail-popup-list">
+          <div class="empty-list-msg">Open Gmail (mail.google.com) to view live email and link security analysis.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Manual URL Scanner -->
     <section id="scannerTab" class="tab-content">
       <div class="card scan-input-card">
         <label for="customUrlInput" class="form-label">Enter any URL to test:</label>
@@ -146,7 +165,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: Whitelist Manager -->
+    <!-- TAB 4: Whitelist Manager -->
     <section id="whitelistTab" class="tab-content">
       <div class="card">
         <div class="card-title">Trusted Whitelisted Domains</div>
@@ -163,7 +182,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: Blocked Sites Manager -->
+    <!-- TAB 5: Blocked Sites Manager -->
     <section id="blockedTab" class="tab-content">
       <div class="card">
         <div class="card-title">Blocked Websites</div>
@@ -197,6 +216,14 @@
             <p class="setting-desc">Lower threshold = more sensitive warnings. Higher threshold = stricter phishing requirements.</p>
           </div>
 
+          <div class="setting-group">
+            <label class="setting-label">AI Backend API Server URL</label>
+            <div class="input-group">
+              <input type="text" id="backendUrlInput" placeholder="http://localhost:8000">
+            </div>
+            <p class="setting-desc">Endpoint running <code>phishing_model.pkl</code> and <code>vectorizer.pkl</code>.</p>
+          </div>
+
           <div class="setting-group checkbox-group">
             <label for="bannerToggle" class="checkbox-label">
               <input type="checkbox" id="bannerToggle" checked>
@@ -205,9 +232,10 @@
           </div>
 
           <div class="setting-group info-box">
-            <h4>AI Model Details</h4>
-            <p>Model: <strong>AI Security Classification Model</strong></p>
-            <p>Engine: Local ONNX WebAssembly (WASM)</p>
+            <h4>AI Model Stack</h4>
+            <p>Email Model: BERT Text Classifier & Heuristics</p>
+            <p>Link Model: <code>phishing_model.pkl</code> + <code>vectorizer.pkl</code></p>
+            <p>Engine: Local Backend API + ONNX WebAssembly</p>
           </div>
         </div>
       </div>

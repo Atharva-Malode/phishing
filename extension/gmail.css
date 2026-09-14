@@ -1,0 +1,424 @@
+/* Gmail Phishing Detector & Link Scanner Injected Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap');
+
+/* ================= INLINE GMAIL ROW BADGES ================= */
+.aps-gmail-inline-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 12px !important;
+  margin-left: 8px !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  line-height: 1.4 !important;
+  cursor: default !important;
+  transition: all 0.2s ease !important;
+  z-index: 10 !important;
+}
+
+.aps-gmail-inline-badge.aps-safe {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #10B981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+}
+
+.aps-gmail-inline-badge.aps-danger {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #EF4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.5) !important;
+  animation: apsBadgeShake 0.4s ease-in-out !important;
+}
+
+@keyframes apsBadgeShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.aps-badge-icon {
+  font-size: 11px !important;
+}
+
+/* ================= FLOATING GMAIL SECURITY WIDGET ================= */
+.aps-gmail-widget-root {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483645 !important;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+}
+
+.aps-gmail-widget-root * {
+  box-sizing: border-box !important;
+}
+
+/* Trigger Button */
+.aps-gmail-trigger-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #0B0F17 !important;
+  border: 2px solid #26334D !important;
+  padding: 10px 18px !important;
+  border-radius: 40px !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(37, 99, 235, 0.25) !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+.aps-gmail-trigger-btn:hover {
+  transform: translateY(-2px) !important;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(59, 130, 246, 0.4) !important;
+}
+
+.aps-gmail-trigger-btn.aps-active {
+  border-color: #3B82F6 !important;
+  background: #151C2C !important;
+}
+
+.aps-trigger-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.aps-trigger-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  text-align: left !important;
+}
+
+.aps-trigger-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+.aps-trigger-status {
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  font-weight: 600 !important;
+}
+
+.aps-threat-alert {
+  color: #EF4444 !important;
+  font-weight: 700 !important;
+}
+
+.aps-safe-alert {
+  color: #10B981 !important;
+  font-weight: 700 !important;
+}
+
+/* Expanded Card Drawer */
+.aps-gmail-card {
+  position: absolute !important;
+  bottom: 60px !important;
+  right: 0 !important;
+  width: 480px !important;
+  max-width: 90vw !important;
+  max-height: 580px !important;
+  background: #0B0F17 !important;
+  border: 2px solid #26334D !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(20px) !important;
+  animation: apsSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes apsSlideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.aps-gmail-card.hidden {
+  display: none !important;
+}
+
+/* Card Top Header */
+.aps-card-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #1E293B !important;
+  background: #111827 !important;
+}
+
+.aps-card-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.aps-card-shield {
+  font-size: 24px !important;
+}
+
+.aps-card-brand h3 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  color: #FFFFFF !important;
+}
+
+.aps-card-brand p {
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.aps-card-top-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.aps-btn-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
+  color: #94A3B8 !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.aps-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+/* Summary Stats */
+.aps-stats-summary {
+  display: flex !important;
+  padding: 12px 20px !important;
+  gap: 10px !important;
+  border-bottom: 1px solid #1E293B !important;
+  background: #0D131F !important;
+}
+
+.aps-stat-box {
+  flex: 1 !important;
+  background: #151C2C !important;
+  border: 1px solid #26334D !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.aps-stat-num {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #F8FAFC !important;
+}
+
+.aps-stat-label {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  text-transform: uppercase !important;
+}
+
+.aps-stat-safe .aps-stat-num {
+  color: #10B981 !important;
+}
+
+.aps-stat-danger .aps-stat-num {
+  color: #EF4444 !important;
+}
+
+/* Email List */
+.aps-email-list-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 16px !important;
+  overflow-y: auto !important;
+  max-height: 380px !important;
+}
+
+.aps-empty-state {
+  text-align: center !important;
+  padding: 24px !important;
+  color: #64748B !important;
+  font-size: 13px !important;
+}
+
+/* Individual Email Row Card */
+.aps-email-row {
+  background: #111827 !important;
+  border: 1px solid #1E293B !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.aps-email-row.aps-email-safe {
+  border-left: 3px solid #10B981 !important;
+}
+
+.aps-email-row.aps-email-danger {
+  border-left: 3px solid #EF4444 !important;
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.15) 0%, #111827 100%) !important;
+}
+
+.aps-email-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.aps-email-status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 10px !important;
+  border-radius: 12px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.aps-email-status-badge.aps-status-safe {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #10B981 !important;
+}
+
+.aps-email-status-badge.aps-status-danger {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #EF4444 !important;
+}
+
+.aps-email-score {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #94A3B8 !important;
+}
+
+.aps-email-subject {
+  font-size: 13px !important;
+  color: #F8FAFC !important;
+  line-height: 1.4 !important;
+  word-break: break-word !important;
+}
+
+.aps-email-sender {
+  font-size: 11px !important;
+  color: #64748B !important;
+}
+
+.aps-email-explanation {
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  background: #0B0F17 !important;
+  padding: 6px 10px !important;
+  border-radius: 6px !important;
+  border-left: 2px solid #3B82F6 !important;
+}
+
+/* Links Sub-box */
+.aps-email-links-box {
+  margin-top: 6px !important;
+  background: #080D16 !important;
+  border: 1px solid #1E293B !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+
+.aps-links-heading {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #94A3B8 !important;
+  margin-bottom: 8px !important;
+  text-transform: uppercase !important;
+}
+
+.aps-links-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.aps-link-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  padding: 6px 8px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+}
+
+.aps-link-item.aps-link-safe {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+
+.aps-link-item.aps-link-danger {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+.aps-link-icon {
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.aps-link-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+.aps-link-url {
+  color: #F8FAFC !important;
+  word-break: break-all !important;
+  font-family: monospace !important;
+}
+
+.aps-link-meta {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+}
+
+.aps-link-danger .aps-link-meta {
+  color: #EF4444 !important;
+}
+
+.aps-card-footer {
+  padding: 10px 20px !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  color: #64748B !important;
+  border-top: 1px solid #1E293B !important;
+  background: #0B0F17 !important;
+}

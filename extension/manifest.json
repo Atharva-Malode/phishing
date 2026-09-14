@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Phishing URL Detector - AI Shield",
-  "version": "1.0.0",
-  "description": "Real-time AI-powered phishing website detection engine. Green light for safe, Red light for phishing.",
+  "version": "1.1.0",
+  "description": "Real-time AI-powered phishing website and Gmail inbox threat detection engine.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -38,7 +38,10 @@
     "offscreen"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "<all_urls>",
+    "*://mail.google.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
@@ -49,6 +52,12 @@
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["*://mail.google.com/*", "https://mail.google.com/*"],
+      "js": ["gmail.js"],
+      "css": ["gmail.css"],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
@@ -59,7 +68,9 @@
         "icons/*",
         "blocked.html",
         "blocked.css",
-        "blocked.js"
+        "blocked.js",
+        "gmail.js",
+        "gmail.css"
       ],
       "matches": ["<all_urls>"]
     }
